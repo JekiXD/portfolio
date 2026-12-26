@@ -1,7 +1,7 @@
 <section>
   <div class="project-container">
     {% for project in site.data.settings.projects %}
-    {% assign prefix = "/assets/img/projects/" | append: project.url | append: "/thumbnail." %}
+    {% assign prefix = "assets/img/projects/" | append: project.url | append: "/thumbnail." %}
     {% assign thumbnail = nil %}
     {% for file in site.static_files %}
       {% if file.path contains prefix %}
