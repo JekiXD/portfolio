@@ -1,0 +1,21 @@
+<section>
+  <div class="project-container">
+    {% for project in site.data.settings.projects %}
+    {% assign prefix = "/assets/img/projects/" | append: project.url | append: "/thumbnail." %}
+    {% assign thumbnail = nil %}
+    {% for file in site.static_files %}
+      {% if file.path contains prefix %}
+        {% assign thumbnail = file.path %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+      <a href="{{ site.github.url }}/projects/{{ project.url }}">
+        <div class="project-unit" data-folder="{{ site.github.url }}/projects/{{ project.url }}" style="background-image: url({{ thumbnail }});">
+          <div class="project-overlay">
+            <strong>{{ project.name }} <i class="fa fa-arrow-right" aria-hidden="true"></i></strong>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
